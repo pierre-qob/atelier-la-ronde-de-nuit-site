@@ -1,0 +1,127 @@
+/* Atelier "La Ronde de Nuit" — feuille de style commune */
+
+:root {
+  --fond: #f4ebe0;
+  --texte: #1a1a1a;
+  --blanc: #ffffff;
+  --gris: #6b6258;
+  --serif: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  --corps: Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--corps);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--texte); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+
+/* ---------- Navigation commune ---------- */
+.entete { text-align: center; padding: 20px 16px 10px; }
+.entete h1 { font-family: var(--serif); font-size: 2.2rem; margin: 0; font-weight: bold; }
+.entete .sous-titre { font-family: var(--serif); font-size: 1.1rem; margin: 4px 0 12px; }
+
+.menu { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 0; margin: 0; }
+.menu a { display: inline-block; padding: 6px 4px; opacity: 0.75; }
+.menu a[aria-current="page"] { opacity: 1; border-bottom: 1px solid var(--texte); }
+.menu a:hover { opacity: 1; }
+
+.trait { width: 80%; margin: 16px auto; border: 0; border-top: 1px solid var(--texte); }
+
+/* ---------- Accueil (plein écran) ---------- */
+.accueil {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--blanc);
+  background-color: #3b2f25;
+  background-image:
+    linear-gradient(135deg, rgba(20, 20, 20, 0.85) 0%, rgba(20, 20, 20, 0.45) 60%),
+    url("../images/ronde-de-nuit-web.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.accueil-centre { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 16px; }
+.accueil h1 { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0; }
+.accueil .sous-titre { font-family: var(--serif); font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: lighter; opacity: 0.9; margin: 8px 0 32px; }
+.accueil .menu a { color: var(--blanc); opacity: 0.9; font-family: var(--serif); font-size: 1.1rem; }
+.accueil .menu a:hover { opacity: 1; }
+.accueil-pied {
+  font-family: var(--serif);
+  text-align: center;
+  padding: 16px;
+  background-color: rgba(244, 235, 224, 0.85);
+  color: var(--texte);
+  font-size: 0.95rem;
+}
+
+/* ---------- Pages internes ---------- */
+main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+main h2 { font-family: var(--serif); font-size: 1.8rem; text-align: center; margin: 32px 0 16px; }
+main h3 { font-family: var(--serif); font-size: 1.3rem; margin: 24px 0 8px; }
+main p, main li { font-size: 1.05rem; }
+
+/* L'Atelier */
+.texte-atelier { text-align: center; max-width: 760px; margin: 0 auto; font-size: 1.15rem; }
+.photos-atelier { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+.photos-atelier img, .grille img { width: 100%; height: 260px; object-fit: cover; }
+
+/* Prestations */
+.intro-prestations { text-align: center; font-size: 1.15rem; font-style: italic; }
+.prestation { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin: 40px 0; }
+.prestation.inverse .prestation-image { order: 2; }
+.prestation img { width: 100%; height: 300px; object-fit: cover; }
+.prestation ul { padding-left: 20px; }
+.prestation ul ul { margin-top: 6px; }
+@media (max-width: 700px) {
+  .prestation { grid-template-columns: 1fr; }
+  .prestation.inverse .prestation-image { order: 0; }
+}
+
+/* Galerie */
+.galerie-section { margin: 40px 0; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.grille img { height: 200px; }
+
+/* Contact */
+.contact-form { max-width: 620px; margin: 0 auto; }
+.contact-form .champ { margin-bottom: 18px; display: flex; flex-direction: column; }
+.contact-form label { font-weight: bold; margin-bottom: 4px; }
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #b9ad9d;
+  background: var(--blanc);
+  border-radius: 2px;
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form .aide { font-size: 0.9rem; color: var(--gris); margin-top: 4px; }
+.contact-form .consentement { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+.contact-form button {
+  font: inherit;
+  padding: 10px 28px;
+  background: var(--texte);
+  color: var(--blanc);
+  border: 0;
+  cursor: pointer;
+}
+.contact-form button:hover { opacity: 0.85; }
+/* champ piège contre les robots : invisible pour les humains */
+.contact-form .piege { position: absolute; left: -9999px; }
+
+/* ---------- Pied de page ---------- */
+.pied { text-align: center; font-size: 0.9rem; color: var(--gris); padding: 24px 16px; border-top: 1px solid #d8cbb8; }
+.pied a { color: var(--gris); text-decoration: underline; }
