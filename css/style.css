@@ -122,6 +122,9 @@ main p, main li { font-size: 1.05rem; }
 /* champ piège contre les robots : invisible pour les humains */
 .contact-form .piege { position: absolute; left: -9999px; }
 
+/* Numéro de téléphone : jamais coupé en deux sur petit écran */
+.tel { white-space: nowrap; }
+
 /* ---------- Pied de page ---------- */
 .pied { text-align: center; font-size: 0.9rem; color: var(--gris); padding: 24px 16px; border-top: 1px solid #d8cbb8; }
 .pied a { color: var(--gris); text-decoration: underline; }
