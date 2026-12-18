@@ -128,3 +128,7 @@ main p, main li { font-size: 1.05rem; }
 /* ---------- Pied de page ---------- */
 .pied { text-align: center; font-size: 0.9rem; color: var(--gris); padding: 24px 16px; border-top: 1px solid #d8cbb8; }
 .pied a { color: var(--gris); text-decoration: underline; }
+
+/* Liens réseaux sociaux (pied de page) */
+.reseau { display: inline-flex; align-items: center; margin: 0 6px; color: inherit; }
+.reseau:hover { opacity: 0.7; }
